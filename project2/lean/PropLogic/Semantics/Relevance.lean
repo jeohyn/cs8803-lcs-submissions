@@ -162,3 +162,6 @@ theorem sat_iff_of_agree_on_occ {v₁ v₂ : Assign P} (φ : Fml P)
   rw [value_eq_of_agree_on_occ φ h]
 
 end PropLogic
+
+#print axioms PropLogic.relevance
+#print axioms PropLogic.sat_iff_of_agree_on_occ

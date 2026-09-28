@@ -182,3 +182,5 @@ theorem satStr_str_of_sat {v : Assign P} {φ : Fml P} (h : v ⊨ φ) : satStr v 
   ⟨φ, rfl, h⟩
 
 end PropLogic
+
+#print axioms PropLogic.sat_iff_value

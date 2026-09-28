@@ -4,7 +4,6 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Suguman Bansal
 -/
 import PropLogic.Semantics.Basic
-import PropLogic.Semantics.Relevance
 
 /-!
 # Models, satisfiability and validity  —  LEAN PROJECT 2
@@ -217,9 +216,6 @@ theorem unsatisfiable_iff_not_satisfiable (φ : Fml P) : Unsatisfiable φ ↔ ¬
 
 end PropLogic
 
-#print axioms PropLogic.valid_iff -- 1
-#print axioms PropLogic.relevance -- 2
-#print axioms PropLogic.unsatisfiable_iff_not_satisfiable -- 3
-#print axioms PropLogic.sat_iff_of_agree_on_occ -- 4
-#print axioms PropLogic.sat_iff_value -- 5
-#print axioms PropLogic.equiv_iff_xor_unsatisfiable -- 6
+#print axioms PropLogic.valid_iff
+#print axioms PropLogic.unsatisfiable_iff_not_satisfiable
+#print axioms PropLogic.equiv_iff_xor_unsatisfiable
