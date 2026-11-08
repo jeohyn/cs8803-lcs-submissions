@@ -136,7 +136,7 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
         ]
         E.zs.append(zs_k)
 
-        # 3. Affine transformation: z = Wv + b
+        # Affine transformation: z = Wv + b
         for i in range(layer.width):
             affine = sum(
                 (
@@ -148,7 +148,7 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
 
             E.constraints.append(zs_k[i] == affine)
 
-            # 4. Optional interval bounds
+            # Optional interval bounds
             if bounds is not None:
                 lower = bounds[k][0][i]
                 upper = bounds[k][1][i]
@@ -158,11 +158,11 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
                     zs_k[i] <= zval(upper)
                 ])
 
-        # 5. Linear output layer
+        # Linear output layer
         if layer.activation == "linear":
             hs_k = zs_k
 
-        # 6. ReLU hidden layers
+        # ReLU hidden layers
         else:
             hs_k = [
                 z3.Real(f"h_{k}_{i}")
@@ -171,7 +171,7 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
 
             for i, (z, h) in enumerate(zip(zs_k, hs_k)):
 
-                # 7. Stable ReLU neurons, if bounds are available
+                # Stable ReLU neurons, if bounds are available
                 if bounds is not None:
                     lower = bounds[k][0][i]
                     upper = bounds[k][1][i]
@@ -187,7 +187,7 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
                 else:
                     lower = upper = None
 
-                # 8. ReLU encoding
+                # ReLU encoding
                 if encoding == "clause":
                     E.constraints.extend([
                         h >= 0,
@@ -200,7 +200,7 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
                         h == z3.If(z >= 0, z, 0)
                     )
 
-                # 9. Optional triangle constraint
+                # Optional triangle constraint
                 if triangle:
                     E.constraints.append(
                         h * zval(upper - lower)
