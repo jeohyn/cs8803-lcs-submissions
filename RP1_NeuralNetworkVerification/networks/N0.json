@@ -1,0 +1,53 @@
+{
+ "name": "N0",
+ "inputs": 2,
+ "layers": [
+  {
+   "weights": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "-1"
+    ]
+   ],
+   "bias": [
+    "0",
+    "0"
+   ],
+   "activation": "relu"
+  },
+  {
+   "weights": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "-1"
+    ]
+   ],
+   "bias": [
+    "-1",
+    "0"
+   ],
+   "activation": "relu"
+  },
+  {
+   "weights": [
+    [
+     "1",
+     "-2"
+    ]
+   ],
+   "bias": [
+    "1/2"
+   ],
+   "activation": "linear"
+  }
+ ],
+ "about": "Hand-designed. h = relu(x1+x2, x1-x2); g = relu(h1+h2-1, h1-h2); y = g1 - 2 g2 + 1/2."
+}

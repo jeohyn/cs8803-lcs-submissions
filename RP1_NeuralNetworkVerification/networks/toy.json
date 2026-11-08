@@ -1,0 +1,36 @@
+{
+ "name": "toy",
+ "inputs": 2,
+ "layers": [
+  {
+   "weights": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "-1"
+    ]
+   ],
+   "bias": [
+    "-1",
+    "0"
+   ],
+   "activation": "relu"
+  },
+  {
+   "weights": [
+    [
+     "1",
+     "-1"
+    ]
+   ],
+   "bias": [
+    "0"
+   ],
+   "activation": "linear"
+  }
+ ],
+ "about": "Hand-designed. y = relu(x1 + x2 - 1) - relu(x1 - x2)."
+}
