@@ -37,7 +37,48 @@ def interval_bounds(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction]
 
     Compute in Fractions (exact): a bound computed in floats is not sound.
     """
-    raise NotImplementedError("Part 3: write interval_bounds()")
+    # raise NotImplementedError("Part 3: write interval_bounds()")
+    if len(lo) != net.inputs or len(hi) != net.inputs:
+        raise ValueError("lo and hi must have one entry per network input")
+    
+    lower_in = [Fraction(v) for v in lo]
+    upper_in = [Fraction(v) for v in hi]
+    if any(a > b for a, b in zip(lower_in, upper_in)):
+        raise ValueError("each lower input bound must be <= its upper bound")
+    
+    result: Bounds = []
+    
+    for layer in net.layers:
+        lower_z: List[Fraction] = []
+        upper_z: List[Fraction] = []
+
+        for weights, bias in zip(layer.weights, layer.bias):
+            low = Fraction(bias)
+            high = Fraction(bias)
+    
+            for weight, a, b in zip(weights, lower_in, upper_in):
+                weight = Fraction(weight)
+                if weight >= 0:
+                    low += weight * a
+                    high += weight * b
+                else:
+                    low += weight * b
+                    high += weight * a
+    
+            lower_z.append(low)
+            upper_z.append(high)
+    
+        result.append((lower_z, upper_z))
+
+        if layer.activation == "relu":
+            lower_in = [max(Fraction(0), v) for v in lower_z]
+            upper_in = [max(Fraction(0), v) for v in upper_z]
+        else:
+            # The final layer is linear. This is included for completeness;
+            # no subsequent layer normally consumes its outputs.
+            lower_in, upper_in = lower_z, upper_z
+    
+    return result
 
 
 def count_stable(net: Network, bounds: Bounds) -> Tuple[int, int, int]:

@@ -109,9 +109,12 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
     if encoding not in ("clause", "ite"):
         raise ValueError("encoding must be 'clause' or 'ite'")
 
-    if triangle and (encoding != "clause" or bounds is None):
+    if triangle and encoding != "clause":
+        raise ValueError("triangle=True is supported only with encoding='clause'")
+    
+    if triangle and encoding != "clause":
         raise ValueError(
-            "triangle requires clause encoding and interval bounds"
+            "triangle=True is supported only with encoding='clause'"
         )
 
     E = Encoding()
@@ -201,7 +204,7 @@ def encode(net: Network, lo: Sequence[Fraction], hi: Sequence[Fraction],
                     )
 
                 # Optional triangle constraint
-                if triangle:
+                if triangle and bounds is not None:
                     E.constraints.append(
                         h * zval(upper - lower)
                         <= zval(upper) * (z - zval(lower))
